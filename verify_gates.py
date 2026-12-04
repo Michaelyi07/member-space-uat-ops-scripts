@@ -42,11 +42,12 @@ def main() -> None:
     scene_ids = [r[0] for r in ov if r[0]]
     gate("G2 >=8 scenes", len(scene_ids) >= 8, f"{len(scene_ids)} scenes: {','.join(scene_ids)}")
 
-    # G3: the 8 order-named scenarios verbatim
+    # G3: the 8 order-named scenarios verbatim (plus the 2 boundary scenes)
     order_scenes = [
         "创建活动并配置报名规则", "审核闭门会报名", "发布活动到小程序",
         "查看报名列表与候补", "发送会后问卷", "生成会后总结草稿并提交审核",
         "更新知识库的活动策划模板", "处理 SOP 待办",
+        "候补递补（边界）", "总结修订环（边界）",
     ]
     names = [str(r[1]) for r in ov if r[0]]
     miss = [s for s in order_scenes if s not in names]
@@ -104,6 +105,12 @@ def main() -> None:
     # G9: recording method defined per scenario
     rec_ok = all(r[6] for r in ov if r[0])
     gate("G9 recording method per scenario", rec_ok, "all overview rows carry 记录方式")
+
+    # G10: boundary scenes are executable, not just mentioned (S4B steps + S6B loop)
+    step_ids = {str(r[1]) for r in sc if r[0]}
+    need = {"4B.1", "4B.2", "6B.1", "6B.2", "6B.3"}
+    gate("G10 boundary scenes have executable steps", need <= step_ids,
+         f"missing={sorted(need - step_ids) or 'none'}")
 
     print("=" * 60)
     ok_all = True

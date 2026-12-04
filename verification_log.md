@@ -40,8 +40,20 @@ $ python verify_gates.py
        cover_states_fictional=True register_rows=15
 [PASS] G9 recording method per scenario
        all overview rows carry 记录方式
+[PASS] G10 boundary scenes have executable steps
+       missing=none
 ALL GATES: PASS
 ```
+
+Highlight check for the negative-check rows (the guide tells executors to rely
+on the in-sheet highlight):
+
+```
+$ python -c "from openpyxl import load_workbook; ..."
+negative rows: 5 | fill colors on 步骤类型 cells: {'00FCE4D6'}
+```
+
+All 5 rows whose 步骤类型 is 负向检查 carry the orange highlight fill (FCE4D6).
 
 ## What each gate proves (AC mapping)
 
